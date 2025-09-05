@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Learning Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* --- Aurora Background Effect --- */
+      .aurora-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+      }
+      .aurora-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.4;
+      }
+      .aurora-blob-1 {
+        background-color: #0077ff; /* Blue */
+        width: 400px;
+        height: 400px;
+        animation: aurora-move1 25s infinite alternate ease-in-out;
+      }
+      .aurora-blob-2 {
+        background-color: #36d1dc; /* Cyan */
+        width: 350px;
+        height: 350px;
+        animation: aurora-move2 28s infinite alternate ease-in-out;
+      }
+      .aurora-blob-3 {
+        background-color: #5b21b6; /* Purple */
+        width: 300px;
+        height: 300px;
+        animation: aurora-move3 32s infinite alternate ease-in-out;
+      }
+      .aurora-blob-4 {
+        background-color: #14b8a6; /* Teal */
+        width: 250px;
+        height: 250px;
+        animation: aurora-move4 35s infinite alternate ease-in-out;
+      }
+
+      @keyframes aurora-move1 {
+        0% { transform: translate(10vw, 10vh); }
+        100% { transform: translate(70vw, 80vh); }
+      }
+      @keyframes aurora-move2 {
+        0% { transform: translate(80vw, 20vh); }
+        100% { transform: translate(10vw, 60vh); }
+      }
+      @keyframes aurora-move3 {
+        0% { transform: translate(50vw, 90vh); }
+        100% { transform: translate(20vw, 10vh); }
+      }
+      @keyframes aurora-move4 {
+        0% { transform: translate(20vw, 80vh); }
+        100% { transform: translate(90vw, 30vh); }
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'slide-in-bottom': 'slideInBottom 0.5s ease-in-out',
+              'gradient-animation': 'gradient-animation 18s ease infinite',
+              'slide-in-up': 'slideInUp 0.5s ease-out forwards',
+              'slide-in-down': 'slideInDown 0.5s ease-out',
+              'slide-in-left': 'slideInLeft 0.5s ease-out',
+              'slide-in-right': 'slideInRight 0.5s ease-out',
+              'subtle-pulse': 'subtlePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'page-slide-in-right': 'pageSlideInRight 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+              'page-slide-in-left': 'pageSlideInLeft 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+              'shimmer': 'shimmer 4s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0 },
+                '100%': { opacity: 1 },
+              },
+              slideInBottom: {
+                '0%': { transform: 'translateY(20px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 },
+              },
+              'gradient-animation': {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+              slideInUp: {
+                '0%': { transform: 'translateY(30px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              slideInDown: {
+                  '0%': { transform: 'translateY(-20px)', opacity: '0' },
+                  '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              slideInLeft: {
+                  '0%': { transform: 'translateX(-20px)', opacity: '0' },
+                  '100%': { transform: 'translateX(0)', opacity: '1' },
+              },
+              slideInRight: {
+                  '0%': { transform: 'translateX(20px)', opacity: '0' },
+                  '100%': { transform: 'translateX(0)', opacity: '1' },
+              },
+              subtlePulse: {
+                '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+                '50%': { transform: 'scale(1.05)', opacity: '0.7' },
+              },
+              pageSlideInRight: {
+                  '0%': { transform: 'translateX(30px)', opacity: '0' },
+                  '100%': { transform: 'translateX(0)', opacity: '1' },
+              },
+              pageSlideInLeft: {
+                  '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                  '100%': { transform: 'translateX(0)', opacity: '1' },
+              },
+              shimmer: {
+                '0%, 100%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+              },
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-900 text-slate-200">
+    <div class="aurora-container">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+      <div class="aurora-blob aurora-blob-4"></div>
+    </div>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

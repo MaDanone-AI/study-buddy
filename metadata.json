@@ -1,0 +1,7 @@
+{
+  "name": "Copy of AI Learning Assistant",
+  "description": "An intelligent assistant that helps students or professionals learn faster by leveraging AI to provide answers, summarize text, and explain complex concepts.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
